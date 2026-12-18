@@ -51,7 +51,7 @@ addEventListener('keydown', (e) => {
 matchMedia('(min-width: 1024px)').addEventListener('change', (e) => { if (e.matches) setMenu(false); });
 
 /* ── двери: клик = цель в Метрике ── */
-document.querySelectorAll('.door').forEach((a) => {
+document.querySelectorAll('.door[data-door]').forEach((a) => {
   a.addEventListener('click', () => goal('door_click', { door: a.dataset.door, ref }));
 });
 

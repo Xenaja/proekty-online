@@ -169,6 +169,14 @@ body[data-menu-open] .header::before { opacity: 1; background: var(--paper); }
 }
 .door:hover .door__line > svg { transform: translateX(4px); color: var(--brand); }
 
+.door__other-q { grid-column: 2; font: 500 var(--fs-h3)/1.25 var(--font-head); }
+.door__other-cta {
+  grid-column: 2; display: inline-flex; align-items: center; gap: 8px;
+  font-weight: 700; font-size: var(--fs-small); color: var(--brand);
+}
+.door__other-cta svg { transition: transform 180ms ease-out; }
+.door--other:hover .door__other-cta svg { transform: translateX(4px); }
+
 /* ── подвал ── */
 .footer {
   padding-block: 40px calc(40px + 76px + env(safe-area-inset-bottom));

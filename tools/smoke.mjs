@@ -70,7 +70,10 @@ for (const w of [360, 375, 768, 1024, 1440]) {
 await open(375);
 check('один h1', await js('return document.querySelectorAll("h1").length'), 1);
 check('кнопка анкеты на первом экране (375×667)', await js('return document.querySelector(".hero [data-brief]").getBoundingClientRect().bottom < 667'), true);
-check('двери ведут на якоря', await js('return [...document.querySelectorAll(".door")].map(a => a.getAttribute("href"))'), ['#masters', '#studios', '#venues', '#events']);
+check('двери ведут на якоря', await js('return [...document.querySelectorAll(".door[data-door]")].map(a => a.getAttribute("href"))'), ['#masters', '#studios', '#venues', '#events']);
+await js('document.querySelector(".door--other").click()');
+await sleep(300);
+check('«другая задача» открывает окно без двери', await js('const d=document.getElementById("briefSheet"); const r=[d.open, document.querySelector("[data-channel=web]").getAttribute("href")]; d.close(); return r'), [true, 'brief']);
 check('тач-цели не меньше 44px', await js('return [...document.querySelectorAll("a.btn, .burger, .door, .nav__link")].filter(e => e.offsetParent && e.getBoundingClientRect().height < 44).map(e => e.textContent.trim())'), []);
 
 // метка: первая закрепляется, дверь из адреса подставляется в анкету
