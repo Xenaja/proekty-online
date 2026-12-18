@@ -1,0 +1,94 @@
+/* Вариант Б – лунный календарь: ночное небо, лунный свет, двери – фазы луны */
+:root {
+  --night: #11152A;
+  --night-2: #1A2040;
+  --moonlight: #EEE6D3;
+  --mist: #B4B9CF;
+  --gold: #E4B868;
+  --pad: clamp(20px, 5vw, 56px);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--night); color: var(--moonlight); font: 400 17px/1.55 "Onest", system-ui, sans-serif; overflow-x: clip; }
+a { color: inherit; text-decoration: none; }
+ol { list-style: none; margin: 0; padding: 0; }
+p, h1 { margin: 0; }
+
+.top { position: relative; z-index: 2; display: flex; align-items: center; gap: 28px; padding: 18px var(--pad); border-bottom: 1px solid rgba(238, 230, 211, .14); }
+.logo { font: 600 28px/1 "Cormorant"; letter-spacing: .02em; margin-right: auto; }
+.logo span { font: 500 11px/1 "Onest"; letter-spacing: .2em; text-transform: uppercase; margin-left: 8px; color: var(--gold); }
+.menu { display: none; gap: 24px; font-size: 15px; color: var(--mist); }
+.menu a:hover { color: var(--gold); }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 0 32px; border-radius: 999px;
+  background: var(--gold); color: var(--night); font: 600 17px/1 "Onest";
+  box-shadow: 0 0 0 0 rgba(228, 184, 104, .5); transition: box-shadow 200ms ease-out, background-color 160ms ease-out;
+}
+.btn:hover { background: #F0CB86; box-shadow: 0 0 28px 2px rgba(228, 184, 104, .45); }
+.btn--sm { display: none; min-height: 44px; padding: 0 20px; font-size: 15px; }
+
+.hero { position: relative; isolation: isolate; overflow: clip; display: grid; gap: 48px; padding: clamp(36px, 6vw, 80px) var(--pad) 88px;
+  background: radial-gradient(120% 80% at 80% 0%, var(--night-2), var(--night) 60%); }
+/* звёзды: несколько слоёв точек разного шага */
+.sky { position: absolute; inset: 0; z-index: -2; opacity: .8;
+  background-image:
+    radial-gradient(1.2px 1.2px at 23px 41px, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 87px 13px, #E9DFC6 50%, transparent 51%),
+    radial-gradient(1.6px 1.6px at 141px 97px, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 59px 131px, #C9CEE0 50%, transparent 51%);
+  background-size: 160px 160px, 210px 210px, 290px 290px, 120px 120px; }
+/* луна в сияющем ореоле; тень даёт растущий серп */
+.moon {
+  position: absolute; z-index: -1; top: 22px; right: 20px;
+  width: 78px; aspect-ratio: 1; border-radius: 50%;
+  background:
+    radial-gradient(circle at 30% 38%, rgba(0,0,0,.08) 0 7%, transparent 8%),
+    radial-gradient(circle at 58% 64%, rgba(0,0,0,.07) 0 10%, transparent 11%),
+    radial-gradient(circle at 68% 30%, rgba(0,0,0,.06) 0 5%, transparent 6%),
+    radial-gradient(circle at 40% 35%, #F7F0DE, #E2D5B5 62%, #C7B68E);
+  box-shadow: 0 0 60px 6px rgba(228, 184, 104, .22), inset -14px -8px 24px rgba(17, 21, 42, .5);
+}
+.hero__text > .tag { padding-right: 96px; }
+@media (min-width: 1024px) {
+  /* луна восходит из-за левого края панели дверей */
+  .moon { top: 110px; right: auto; left: 47%; width: clamp(300px, 26vw, 400px);
+    box-shadow: 0 0 110px 14px rgba(228, 184, 104, .2), inset -40px -20px 70px rgba(17, 21, 42, .55); }
+  .hero__text > .tag { padding-right: 0; }
+}
+.hero__text { display: grid; gap: 22px; align-content: start; justify-items: start; }
+.tag { font: 500 12px/1.3 "Onest"; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); }
+.tag--plain { color: var(--mist); padding-bottom: 14px; border-bottom: 1px solid rgba(238, 230, 211, .16); }
+h1 { font: 500 clamp(40px, 5.8vw, 88px)/1.02 "Cormorant", serif; letter-spacing: -.01em; max-width: 13em; }
+h1 em { font-style: italic; color: var(--gold); }
+.lead { font-size: clamp(18px, 1.5vw, 21px); line-height: 1.5; color: var(--moonlight); max-width: 32ch; }
+.act { display: grid; gap: 12px; justify-items: start; }
+.hint { font-size: 15px; color: var(--mist); max-width: 34ch; }
+
+.doors-box { align-self: start; display: grid; gap: 4px; padding: 22px 22px 8px; border-radius: 24px;
+  background: rgba(17, 21, 42, .78); border: 1px solid rgba(238, 230, 211, .16);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.door { display: grid; grid-template-columns: 26px 1fr; gap: 6px 14px; padding: 16px 0; border-bottom: 1px solid rgba(238, 230, 211, .1); }
+.doors li:last-child .door { border-bottom: 0; }
+.door:hover .door__name { color: var(--gold); }
+.door:hover .phase { filter: drop-shadow(0 0 6px rgba(228, 184, 104, .7)); }
+.phase { grid-row: 1; width: 24px; height: 24px; margin-top: 4px; fill: var(--night); stroke: var(--gold); stroke-width: 1.4; transition: filter 200ms ease-out; }
+.phase .lit, .phase circle.lit { fill: var(--gold); }
+.phase--star { fill: var(--gold); stroke: none; }
+.door__head { grid-column: 2; display: flex; align-items: baseline; gap: 10px; }
+.door__name { font: 600 25px/1.1 "Cormorant"; transition: color 160ms ease-out; }
+.dots { flex: 1; min-width: 12px; border-bottom: 1px dotted rgba(238, 230, 211, .35); transform: translateY(-5px); }
+.door__price { font-weight: 600; font-size: 15px; color: var(--gold); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.line { grid-column: 2; display: grid; grid-template-columns: 20px 1fr; gap: 10px; font-size: 15px; line-height: 1.45; }
+.line i { font-style: normal; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; font: 600 12px/1 "Onest"; margin-top: 1px; }
+.line--q { color: var(--mist); }
+.line--q i { border: 1px solid #E58F72; color: #E58F72; }
+.line--ok { font-weight: 600; }
+.line--ok i { background: var(--moonlight); color: var(--night); }
+.line--go { display: block; color: var(--gold); font-weight: 600; }
+
+@media (min-width: 1024px) {
+  .menu, .btn--sm { display: flex; }
+  .hero { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 64px; }
+  .doors-box { padding: 26px 30px 10px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

@@ -1,11 +1,11 @@
 /* Вариант В – карта местности: изолинии, легенда карты вместо списка, пунктир маршрута, масштаб сроков */
 :root {
-  --paper: #ECE5D2;
+  --paper: #E9E4CF;
   --sheet: #F6F1E4;
   --ink: #1E2A1B;
   --ink-2: #44503F;
   --rust: #B5461F;
-  --olive: #6B7339;
+  --olive: #4A6131;
   --pad: clamp(20px, 5vw, 56px);
 }
 * { box-sizing: border-box; }
@@ -60,20 +60,20 @@ h1 {
 .doors { position: relative; }
 /* пунктир маршрута через все метки */
 .doors::before {
-  content: ""; position: absolute; left: 10px; top: 30px; bottom: 44px;
+  content: ""; position: absolute; left: 11px; top: 30px; bottom: 44px;
   border-left: 2px dashed var(--rust); opacity: .7;
 }
 .door {
-  position: relative; display: grid; grid-template-columns: 22px 1fr; gap: 6px 14px;
+  position: relative; display: grid; grid-template-columns: 24px 1fr; gap: 6px 14px;
   padding: 16px 0; border-bottom: 1px solid rgba(30,42,27,.18);
 }
 .doors li:last-child .door { border-bottom: 0; }
 .door:hover .door__name { color: var(--rust); }
-.pin { grid-row: 1; justify-self: center; margin-top: 6px; position: relative; z-index: 1; width: 16px; height: 16px; background: var(--rust); box-shadow: 0 0 0 4px var(--sheet); }
-.pin--dot { border-radius: 50%; }
-.pin--tri { clip-path: polygon(50% 0, 100% 100%, 0 100%); box-shadow: none; }
-.pin--flag { width: 14px; height: 18px; clip-path: polygon(0 0, 100% 25%, 18% 50%, 18% 100%, 0 100%); box-shadow: none; }
-.pin--ring { background: var(--sheet); border: 2px dashed var(--rust); border-radius: 50%; }
+.pin { grid-row: 1; justify-self: center; position: relative; z-index: 1; width: 24px; height: 24px; margin-top: 1px;
+  fill: var(--rust); stroke: var(--rust); stroke-width: 0; background: var(--sheet); box-shadow: 0 0 0 4px var(--sheet); }
+.pin--ring { fill: none; }
+.pin--ring circle, .pin--ring path { stroke: var(--rust); }
+.door:hover .pin { transform: translateY(-2px); transition: transform 160ms ease-out; }
 .door__head { grid-column: 2; display: flex; align-items: baseline; gap: 10px; }
 .door__name { font: 600 22px/1.1 "Oswald"; text-transform: uppercase; letter-spacing: .02em; transition: color 140ms ease-out; }
 .dots { flex: 1; border-bottom: 2px dotted rgba(30,42,27,.4); transform: translateY(-5px); min-width: 12px; }
