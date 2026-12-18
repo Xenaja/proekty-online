@@ -1,0 +1,94 @@
+/* Вариант В – карта местности: изолинии, легенда карты вместо списка, пунктир маршрута, масштаб сроков */
+:root {
+  --paper: #ECE5D2;
+  --sheet: #F6F1E4;
+  --ink: #1E2A1B;
+  --ink-2: #44503F;
+  --rust: #B5461F;
+  --olive: #6B7339;
+  --pad: clamp(20px, 5vw, 56px);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.5 "Golos Text", system-ui, sans-serif; overflow-x: clip; }
+a { color: inherit; text-decoration: none; }
+ol { list-style: none; margin: 0; padding: 0; }
+p, h1 { margin: 0; }
+.label { font: 500 12px/1.3 "IBM Plex Mono", monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
+
+.top { display: flex; align-items: center; gap: 28px; padding: 16px var(--pad); border-bottom: 1px solid rgba(30,42,27,.25); background: var(--paper); position: relative; z-index: 2; }
+.logo { font: 600 24px/1 "Oswald"; text-transform: uppercase; letter-spacing: .04em; margin-right: auto; }
+.logo span { font: 500 11px/1 "IBM Plex Mono"; letter-spacing: .12em; color: var(--rust); margin-left: 6px; }
+.menu { display: none; gap: 24px; font-size: 15px; }
+.menu a:hover { color: var(--rust); }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 0 28px;
+  background: var(--rust); color: #FFF8EE; font: 600 17px/1 "Golos Text"; border-radius: 2px;
+  transition: background-color 140ms ease-out;
+}
+.btn::before { content: ""; width: 9px; height: 9px; border: 2px solid currentColor; border-radius: 50%; }
+.btn:hover { background: #923614; }
+.btn--sm { display: none; min-height: 44px; padding: 0 18px; font-size: 15px; }
+
+.hero {
+  display: grid; gap: 44px; padding: clamp(32px, 6vw, 80px) var(--pad) 80px;
+  background: url("topo.svg") center / cover no-repeat, var(--paper);
+}
+.hero__text { display: grid; gap: 22px; align-content: start; justify-items: start; }
+h1 {
+  font: 600 clamp(40px, 5vw, 78px)/1 "Oswald", sans-serif; text-transform: uppercase; letter-spacing: -.005em;
+  max-width: 14em;
+}
+.lead { font-size: clamp(18px, 1.5vw, 21px); line-height: 1.45; max-width: 32ch; }
+.act { display: grid; gap: 12px; justify-items: start; }
+.hint { font-size: 15px; color: var(--ink-2); max-width: 34ch; }
+
+/* масштабная линейка карты – сроки работы */
+.scale { display: grid; gap: 8px; width: min(340px, 100%); margin-top: 10px; }
+.scale__bar { display: grid; grid-template-columns: repeat(4, 1fr); height: 8px; border: 1.5px solid var(--ink); }
+.scale__bar i:nth-child(odd) { background: var(--ink); }
+.scale__marks { display: flex; justify-content: space-between; font: 500 12px/1 "IBM Plex Mono"; }
+.scale__marks b { font-weight: 500; }
+
+/* легенда */
+.legend {
+  position: relative; align-self: start;
+  background: var(--sheet); border: 1.5px solid var(--ink); outline: 1px solid var(--ink); outline-offset: 4px;
+  padding: 22px 20px 10px;
+}
+.legend__title { padding-bottom: 14px; border-bottom: 1px solid rgba(30,42,27,.25); }
+.doors { position: relative; }
+/* пунктир маршрута через все метки */
+.doors::before {
+  content: ""; position: absolute; left: 10px; top: 30px; bottom: 44px;
+  border-left: 2px dashed var(--rust); opacity: .7;
+}
+.door {
+  position: relative; display: grid; grid-template-columns: 22px 1fr; gap: 6px 14px;
+  padding: 16px 0; border-bottom: 1px solid rgba(30,42,27,.18);
+}
+.doors li:last-child .door { border-bottom: 0; }
+.door:hover .door__name { color: var(--rust); }
+.pin { grid-row: 1; justify-self: center; margin-top: 6px; position: relative; z-index: 1; width: 16px; height: 16px; background: var(--rust); box-shadow: 0 0 0 4px var(--sheet); }
+.pin--dot { border-radius: 50%; }
+.pin--tri { clip-path: polygon(50% 0, 100% 100%, 0 100%); box-shadow: none; }
+.pin--flag { width: 14px; height: 18px; clip-path: polygon(0 0, 100% 25%, 18% 50%, 18% 100%, 0 100%); box-shadow: none; }
+.pin--ring { background: var(--sheet); border: 2px dashed var(--rust); border-radius: 50%; }
+.door__head { grid-column: 2; display: flex; align-items: baseline; gap: 10px; }
+.door__name { font: 600 22px/1.1 "Oswald"; text-transform: uppercase; letter-spacing: .02em; transition: color 140ms ease-out; }
+.dots { flex: 1; border-bottom: 2px dotted rgba(30,42,27,.4); transform: translateY(-5px); min-width: 12px; }
+.door__price { font: 500 14px/1 "IBM Plex Mono"; white-space: nowrap; }
+.line { grid-column: 2; display: grid; grid-template-columns: 20px 1fr; gap: 10px; font-size: 15px; line-height: 1.45; }
+.door--other .line { display: block; }
+.door--other .line b { color: var(--rust); }
+.line i { font-style: normal; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; font: 600 12px/1 "Golos Text"; margin-top: 1px; }
+.line--q { color: var(--ink-2); }
+.line--q i { border: 1.5px solid var(--rust); color: var(--rust); }
+.line--ok { font-weight: 600; }
+.line--ok i { background: var(--olive); color: #fff; }
+
+@media (min-width: 1024px) {
+  .menu, .btn--sm { display: flex; }
+  .hero { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 64px; }
+  .legend { padding: 26px 28px 12px; }
+}
