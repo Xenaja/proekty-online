@@ -111,8 +111,8 @@ body[data-menu-open] .header::before { opacity: 1; background: var(--paper); }
   .hero__hint { max-width: 30ch; }
 }
 @media (min-width: 1024px) {
-  .hero__grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 72px; align-items: end; }
-  .doors { padding-bottom: 4px; }
+  .hero__grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 72px; align-items: start; }
+  .hero__text { padding-top: 8px; }
   .hero__text { gap: 28px; }
 }
 
@@ -120,7 +120,7 @@ body[data-menu-open] .header::before { opacity: 1; background: var(--paper); }
 .doors { display: grid; gap: 14px; }
 .doors__list { counter-reset: door; }
 .door {
-  display: grid; grid-template-columns: 2.1em minmax(0, 1fr); column-gap: 10px; row-gap: 6px;
+  display: grid; grid-template-columns: 2.1em minmax(0, 1fr); column-gap: 10px; row-gap: 8px;
   padding: 18px 12px; margin-inline: -12px;
   border-radius: 4px;
   text-decoration: none;
@@ -150,15 +150,24 @@ body[data-menu-open] .header::before { opacity: 1; background: var(--paper); }
   flex: none; font-weight: 700; font-size: var(--fs-small); color: var(--brand);
   font-variant-numeric: tabular-nums; white-space: nowrap;
 }
-.door__sym {
-  grid-column: 2; display: flex; gap: 12px; align-items: flex-start; justify-content: space-between;
-  font-size: var(--fs-small); line-height: 1.5; color: var(--ink-2);
+.door__line {
+  grid-column: 2; display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 10px; align-items: start;
+  font-size: var(--fs-small); line-height: 1.45;
 }
-.door__sym svg {
-  flex: none; margin-top: 2px; color: var(--ink-3);
+.door__line--q { color: var(--ink-2); }
+.door__line--ok { color: var(--ink); font-weight: 600; }
+.door__line--q > span:last-child { grid-column: 2 / -1; }
+.mark {
+  display: grid; place-items: center; width: 20px; height: 20px; margin-top: 1px; border-radius: 50%;
+  font: 700 12px/1 var(--font-body);
+}
+.mark--q { color: var(--alarm); border: 1.5px solid var(--alarm); }
+.mark--ok { color: #fff; background: var(--brand); }
+.door__line > svg {
+  flex: none; margin-top: 1px; color: var(--ink-3);
   transition: transform 180ms ease-out, color 160ms ease-out;
 }
-.door:hover .door__sym svg { transform: translateX(4px); color: var(--brand); }
+.door:hover .door__line > svg { transform: translateX(4px); color: var(--brand); }
 
 /* ── подвал ── */
 .footer {
