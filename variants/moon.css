@@ -6,7 +6,16 @@
   --mist: #B4B9CF;
   --gold: #E4B868;
   --pad: clamp(20px, 5vw, 56px);
+  /* шрифт заголовков: по умолчанию Forum, переключается ?h=unb|forum|ora|jost */
+  --hf: "Forum", serif; --hz: 1; --hlh: 1.08; --hls: .01em; --htt: none;
 }
+html[data-h="unb"] { --hf: "Unbounded", sans-serif; --hz: .74; --hlh: 1.08; --hls: -.02em; }
+html[data-h="ora"] { --hf: "Oranienbaum", serif; --hz: 1.08; --hlh: 1; --hls: 0; }
+html[data-h="jost"] { --hf: "Jost", sans-serif; --hz: .72; --hlh: 1.15; --hls: .08em; --htt: uppercase; }
+.fontbar { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 20; display: flex; gap: 4px; padding: 4px;
+  border-radius: 999px; background: rgba(17,21,42,.9); border: 1px solid rgba(238,230,211,.2); font: 500 13px/1 "Onest"; }
+.fontbar a { padding: 10px 14px; border-radius: 999px; color: var(--mist); }
+.fontbar a[aria-current="true"] { background: var(--gold); color: var(--night); }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--night); color: var(--moonlight); font: 400 17px/1.55 "Onest", system-ui, sans-serif; overflow-x: clip; }
 a { color: inherit; text-decoration: none; }
@@ -14,7 +23,7 @@ ol { list-style: none; margin: 0; padding: 0; }
 p, h1 { margin: 0; }
 
 .top { position: relative; z-index: 2; display: flex; align-items: center; gap: 28px; padding: 18px var(--pad); border-bottom: 1px solid rgba(238, 230, 211, .14); }
-.logo { font: 600 28px/1 "Cormorant"; letter-spacing: .02em; margin-right: auto; }
+.logo { font: 400 26px/1 var(--hf); letter-spacing: .02em; margin-right: auto; }
 .logo span { font: 500 11px/1 "Onest"; letter-spacing: .2em; text-transform: uppercase; margin-left: 8px; color: var(--gold); }
 .menu { display: none; gap: 24px; font-size: 15px; color: var(--mist); }
 .menu a:hover { color: var(--gold); }
@@ -58,8 +67,8 @@ p, h1 { margin: 0; }
 .hero__text { display: grid; gap: 22px; align-content: start; justify-items: start; }
 .tag { font: 500 12px/1.3 "Onest"; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); }
 .tag--plain { color: var(--mist); padding-bottom: 14px; border-bottom: 1px solid rgba(238, 230, 211, .16); }
-h1 { font: 500 clamp(40px, 5.8vw, 88px)/1.02 "Cormorant", serif; letter-spacing: -.01em; max-width: 13em; }
-h1 em { font-style: italic; color: var(--gold); }
+h1 { font: 400 calc(clamp(40px, 5.8vw, 88px) * var(--hz))/var(--hlh) var(--hf); letter-spacing: var(--hls); text-transform: var(--htt); max-width: 13em; }
+h1 em { font-style: normal; color: var(--gold); }
 .lead { font-size: clamp(18px, 1.5vw, 21px); line-height: 1.5; color: var(--moonlight); max-width: 32ch; }
 .act { display: grid; gap: 12px; justify-items: start; }
 .hint { font-size: 15px; color: var(--mist); max-width: 34ch; }
@@ -75,7 +84,7 @@ h1 em { font-style: italic; color: var(--gold); }
 .phase .lit, .phase circle.lit { fill: var(--gold); }
 .phase--star { fill: var(--gold); stroke: none; }
 .door__head { grid-column: 2; display: flex; align-items: baseline; gap: 10px; }
-.door__name { font: 600 25px/1.1 "Cormorant"; transition: color 160ms ease-out; }
+.door__name { font: 400 calc(25px * var(--hz))/1.1 var(--hf); letter-spacing: var(--hls); text-transform: var(--htt); transition: color 160ms ease-out; }
 .dots { flex: 1; min-width: 12px; border-bottom: 1px dotted rgba(238, 230, 211, .35); transform: translateY(-5px); }
 .door__price { font-weight: 600; font-size: 15px; color: var(--gold); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .line { grid-column: 2; display: grid; grid-template-columns: 20px 1fr; gap: 10px; font-size: 15px; line-height: 1.45; }
