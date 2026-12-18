@@ -67,7 +67,7 @@ p, h1 { margin: 0; }
 .hero__text { display: grid; gap: 22px; align-content: start; justify-items: start; }
 .tag { font: 500 12px/1.3 "Onest"; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); }
 .tag--plain { color: var(--mist); padding-bottom: 14px; border-bottom: 1px solid rgba(238, 230, 211, .16); }
-h1 { font: 400 calc(clamp(40px, 5.8vw, 88px) * var(--hz))/var(--hlh) var(--hf); letter-spacing: var(--hls); text-transform: var(--htt); max-width: 13em; }
+h1 { font: 400 calc(clamp(36px, 5.8vw, 88px) * var(--hz))/var(--hlh) var(--hf); letter-spacing: var(--hls); text-transform: var(--htt); max-width: 13em; }
 h1 em { font-style: normal; color: var(--gold); }
 .lead { font-size: clamp(18px, 1.5vw, 21px); line-height: 1.5; color: var(--moonlight); max-width: 32ch; }
 .act { display: grid; gap: 12px; justify-items: start; }
