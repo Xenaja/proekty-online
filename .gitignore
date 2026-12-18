@@ -1,0 +1,10 @@
+# внутренние документы – не публикуются (ТЗ с условиями вознаграждения, заметки, реестр)
+ТЗ*.md
+CLAUDE.md
+DECISIONS.md
+PENDING.md
+TEXTS.md
+.DS_Store
+Thumbs.db
+worker/.wrangler/
+node_modules/
