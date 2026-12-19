@@ -363,6 +363,23 @@ body[data-menu-open] .header::before { opacity: 1; background: var(--night); }
   .more .prices { border-top: 0; padding-top: 8px; }
 }
 
+/* вход в дорогой продукт: диагностика перед флагманом (площадки) */
+.entry {
+  display: grid; gap: 10px; padding: 22px 22px;
+  border: 1px dashed rgba(228, 184, 104, .45); border-radius: var(--radius-box);
+}
+.entry__name { font: 400 var(--fs-h3)/1.2 var(--font-head); letter-spacing: var(--hls); }
+.entry__desc { color: var(--mist); max-width: 60ch; }
+.entry + .flag { margin-top: -16px; }
+@media (min-width: 640px) { .entry { padding: 26px 32px; } }
+@media (min-width: 1024px) {
+  .entry { grid-template-columns: minmax(0, 1fr) auto; column-gap: 48px; padding: 28px 40px; }
+  .entry > * { grid-column: 1; }
+  .entry .flag__meta { grid-column: 2; grid-row: 1 / span 3; align-self: center; flex-direction: column; align-items: flex-end; margin: 0; }
+  .entry .flag__meta b { font-size: 24px; }
+  .entry + .flag { margin-top: -24px; }
+}
+
 /* выгода – тёплый цвет, только здесь и у сезона событий */
 .perk {
   display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 14px;
@@ -620,3 +637,5 @@ html[data-seg="studios"] [data-door-section]:not(#studios),
 html[data-seg="venues"] [data-door-section]:not(#venues),
 html[data-seg="events"] [data-door-section]:not(#events) { display: none; }
 html[data-seg] [data-door-section] { background: var(--night-2); }
+
+.pain-list + .mini { margin-top: 18px; }
