@@ -91,6 +91,18 @@ check('окно закрылось', await js('return document.getElementById("b
 await open(375, '?ref=olga');
 check('вторая метка не перебивает первую', await js('return localStorage.getItem("xn_ref")'), 'anna');
 
+// режим сегмента: по ?door= виден только свой блок, подпись берётся из него, анкета знает дверь
+await open(1440, '?ref=anna&door=venues');
+check('сегмент: виден только блок площадок', await js('return [...document.querySelectorAll("[data-door-section], #doors")].filter(e => e.offsetParent).map(e => e.id)'), ['venues']);
+check('сегмент: подпись над заголовком', await js('return document.querySelector(".hero .eyebrow").textContent'), 'Для глэмпингов, ретрит-центров и бань');
+check('сегмент: «Все направления» с меткой', await js('const a=document.querySelector(".nav__all a"); return [!!a.offsetParent, a.getAttribute("href")]'), [true, './?ref=anna']);
+await js('document.querySelector(".hero [data-brief]").click()');
+await sleep(300);
+check('сегмент: анкета несёт дверь', await js('const r=document.querySelector("[data-channel=web]").getAttribute("href"); document.getElementById("briefSheet").close(); return r'), 'brief?door=venues&ref=anna');
+await open(1440);
+check('без сегмента: все четыре блока', await js('return [...document.querySelectorAll("[data-door-section]")].filter(e => e.offsetParent).length'), 4);
+await open(375);
+
 // меню
 await js('document.querySelector(".burger").click()');
 await sleep(250);

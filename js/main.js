@@ -56,7 +56,18 @@ document.querySelectorAll('.door[data-door]').forEach((a) => {
 });
 
 /* Дверь для анкеты: у кнопки своя, иначе – блок из адреса или последний блок двери, который человек видел */
-let seenDoor = normDoor(location.hash.slice(1));
+const seg = normDoor(document.documentElement.dataset.seg);
+let seenDoor = seg || normDoor(location.hash.slice(1));
+
+/* Режим сегмента: подпись над заголовком берём из блока двери («Для глэмпингов, ретрит-центров и бань»),
+   ссылка «Все направления» сохраняет метку партнёра в адресе */
+if (seg) {
+  const forText = document.querySelector(`#${seg} .sec-for`)?.textContent.trim().replace(/\.$/, '');
+  const eyebrow = document.querySelector('.hero .eyebrow');
+  if (forText && eyebrow) eyebrow.textContent = forText;
+  const all = document.querySelector('.nav__all a');
+  if (all && ref) all.href = `./?ref=${ref}`;
+}
 addEventListener('hashchange', () => { seenDoor = normDoor(location.hash.slice(1)) || seenDoor; });
 const doorSections = document.querySelectorAll('[data-door-section]');
 if (doorSections.length) {
