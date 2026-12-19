@@ -1,52 +1,57 @@
-/* Токены. Направление – Editorial: бумага, чернила, один хвойный акцент.
-   Смена акцента = одна строка здесь. */
+/* Токены. Направление – «Лунный календарь»: ночное небо, лунный свет, золото луны.
+   Сигнатурный приём – фазы луны: двери, метки разделов, шаги работы.
+   Шрифт заголовков – одна строка (--font-head), размер под шрифт – --hz. */
 :root {
-  --paper: #F4F0E7;
-  --paper-2: #ECE6DA;
-  --surface: #FBF9F4;
-  --ink: #1C1E1A;
-  --ink-2: #3C3F38;
-  --ink-3: #5E6158;
-  --line: rgba(28, 30, 26, .16);
-  --line-strong: rgba(28, 30, 26, .32);
+  --night: #11152A;
+  --night-2: #171C38;
+  --night-3: #1F2648;
+  --moon: #EEE6D3;
+  --moon-2: #E4DAC2;
+  --mist: #B4B9CF;
+  --line: rgba(238, 230, 211, .14);
+  --line-strong: rgba(238, 230, 211, .3);
 
-  --brand: #1F5446;
-  --brand-press: #163F34;
-  --brand-soft: rgba(31, 84, 70, .08);
+  --gold: #E4B868;
+  --gold-hover: #F0CB86;
+  --gold-soft: rgba(228, 184, 104, .1);
+  /* на светлом (лунном) блоке золото темнее, иначе не читается */
+  --gold-ink: #7A5716;
 
+  /* тревожный – только маркер проблемы «?» */
+  --alarm: #E58F72;
   /* тёплый – только выгода и срок (пилот для площадок, сезон у событий) */
-  --warm: #8A5A12;
-  --warm-soft: rgba(138, 90, 18, .10);
+  --warm: #F2A86B;
+  --warm-soft: rgba(242, 168, 107, .1);
 
-  /* тревожный – только маркер проблемы «?» в дверях */
-  --alarm: #A8432A;
-
-  --dark: #1D221E;
-  --on-dark: #ECEAE3;
-  --on-dark-2: #C9CEC6;
-
-  --font-head: "Literata", Georgia, "Times New Roman", serif;
-  --font-body: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-head: "Forum", Georgia, serif;
+  --font-body: "Onest", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --hz: 1;      /* поправка кегля под шрифт заголовков */
+  --hls: .01em; /* трекинг заголовков */
 
   /* шкала: Display / H2 / H3 / Lead / Body / Small / Label */
-  --fs-display: clamp(36px, 4.3vw, 60px);
-  --fs-h2: clamp(27px, 2.7vw, 34px);
-  --fs-h3: clamp(19px, 1.6vw, 22px);
-  --fs-lead: clamp(17px, 1.35vw, 20px);
+  --fs-display: calc(clamp(36px, 5.8vw, 88px) * var(--hz));
+  --fs-h2: calc(clamp(32px, 3.1vw, 44px) * var(--hz));
+  --fs-h3: calc(clamp(22px, 1.8vw, 26px) * var(--hz));
+  --fs-lead: clamp(18px, 1.5vw, 21px);
   --fs-body: 16px;
   --fs-small: 15px;
   --fs-label: 12px;
 
-  --gap-section: clamp(64px, 8vw, 96px);
-  --gap-section-lg: clamp(80px, 10vw, 128px);
-  --pad-x: clamp(20px, 5vw, 40px);
-  --container: min(1200px, 100% - 2 * var(--pad-x));
-  --radius: 10px;
-  --header-h: 60px;
+  --gap-section: clamp(72px, 8vw, 96px);
+  --gap-section-lg: clamp(88px, 10vw, 128px);
+  --pad-x: clamp(20px, 5vw, 56px);
+  --container: min(1320px, 100% - 2 * var(--pad-x));
+  --radius: 999px;
+  --radius-box: 22px;
+  --header-h: 64px;
 }
 @media (min-width: 640px) {
   :root { --fs-body: 17px; }
 }
 @media (min-width: 1024px) {
-  :root { --header-h: 68px; }
+  :root { --header-h: 76px; }
 }
+/* сравнение шрифта заголовков (?h=), убрать после выбора */
+html[data-h="unb"] { --font-head: "Unbounded", sans-serif; --hz: .74; --hls: -.02em; }
+html[data-h="ora"] { --font-head: "Oranienbaum", serif; --hz: 1.08; --hls: 0; }
+html[data-h="jost"] { --font-head: "Jost", sans-serif; --hz: .8; --hls: .02em; }

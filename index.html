@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Сайты и боты для мастеров, студий, площадок и событий – студия Xenaja</title>
-<meta name="description" content="Страницы с записью, боты для оплаты и учёт гостей для мастеров, йога-студий, глэмпингов, ретрит-центров и фестивалей. Цены от 10 000 ₽, сроки от 2 дней, работаем удалённо по всей России.">
+<title>Сайты и боты для мастеров, студий, площадок и событий – студия Xenaja</title>
+<meta name="description" content="Страницы с записью, боты для оплаты и учёт гостей для мастеров, йога-студий, глэмпингов, ретрит-центров и фестивалей. Цены от 10 000 ₽, сроки от 2 дней, работаем удалённо по всей России.">
 <!-- черновик: снимается при боевом запуске (PENDING D-02) -->
 <meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="https://proekty-online.ru/">
-<meta name="theme-color" content="#F4F0E7">
+<meta name="theme-color" content="#11152A">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:site_name" content="Студия Xenaja">
 <meta property="og:title" content="Сайты и боты для событий и мест для практик и отдыха">
-<meta property="og:description" content="Для мастеров, студий, площадок и организаторов событий. Расскажите о задаче – схема и смета придут в течение рабочего дня.">
+<meta property="og:description" content="Для мастеров, студий, площадок и организаторов событий. Расскажите о задаче – схема и смета придут в течение рабочего дня.">
 <meta property="og:url" content="https://proekty-online.ru/">
 <meta property="og:image" content="https://proekty-online.ru/og.jpg" data-pending="D-03">
 <meta property="og:image:width" content="1200">
@@ -25,7 +25,7 @@
 <script src="js/config.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500..600&family=Manrope:wght@400..700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Forum&family=Onest:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/sections.css">
@@ -39,8 +39,22 @@
   "url": "https://proekty-online.ru/",
   "description": "Сайты, боты записи и оплаты, учёт гостей для мастеров, студий, площадок и организаторов событий.",
   "areaServed": { "@type": "Country", "name": "Россия" },
-  "priceRange": "от 10 000 ₽",
+  "priceRange": "от 10 000 ₽",
   "founder": { "@type": "Person", "name": "Ксения" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "В каких мессенджерах работают боты?", "acceptedAnswer": { "@type": "Answer", "text": "В Telegram и VK. Дубль в MAX собираем по запросу: +30–40% к цене и 2–3 дня к сроку." } },
+    { "@type": "Question", "name": "Что нужно от меня?", "acceptedAnswer": { "@type": "Answer", "text": "Ответы на анкету, тексты и фото, если они есть, и доступ к домену или сообществу. Если текстов нет, для индивидуальной страницы поможем с ними в рамках заказа." } },
+    { "@type": "Question", "name": "Сколько ждать результат?", "acceptedAnswer": { "@type": "Answer", "text": "Сроки стоят рядом с ценами и считаются с момента предоплаты и получения материалов. Для больших систем срок называем в смете." } },
+    { "@type": "Question", "name": "А если результат не понравится?", "acceptedAnswer": { "@type": "Answer", "text": "В цену входят три круга правок. Первый экран вы утверждаете до сборки остального, поэтому крупных переделок в конце обычно не бывает." } },
+    { "@type": "Question", "name": "Что будет после сдачи?", "acceptedAnswer": { "@type": "Answer", "text": "Вы получаете инструкцию и работаете сами. Если нужна поддержка, есть сопровождение: правки, мониторинг и мелкие доработки за 3 000–5 000 ₽ в месяц, для мини-CRM 5 000–10 000 ₽." } },
+    { "@type": "Question", "name": "Как оплатить?", "acceptedAnswer": { "@type": "Answer", "text": "Предоплата 40–50%, остаток при сдаче, крупные заказы по этапам. Работаем как самозанятая, чек выдаём на каждую оплату. Принимаем оплату от частных лиц, организаций и ИП." } }
+  ]
 }
 </script>
 </head>
@@ -62,7 +76,7 @@
       </ul>
       <a class="btn btn--primary nav__cta" href="brief" data-brief>Обсудить задачу</a>
     </nav>
-    <a class="btn btn--ghost header__cta" href="brief" data-brief>Обсудить задачу</a>
+    <a class="btn btn--primary header__cta" href="brief" data-brief>Обсудить задачу</a>
     <button class="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Меню">
       <span class="burger__icon" aria-hidden="true"></span>
     </button>
@@ -73,10 +87,12 @@
 
   <!-- 1–2. Первый экран и выбор двери · тип A -->
   <section class="hero" data-type="A" aria-labelledby="hero-title">
+    <div class="sky" aria-hidden="true"></div>
+    <div class="moon" aria-hidden="true"></div>
     <div class="container hero__grid">
       <div class="hero__text">
-        <p class="eyebrow">Для практик, ретритов и фестивалей</p>
-        <h1 id="hero-title">Сайты и&nbsp;боты для&nbsp;событий и&nbsp;мест для&nbsp;практик и&nbsp;отдыха</h1>
+        <p class="eyebrow">Для практиков, ретритов и мест на природе</p>
+        <h1 id="hero-title">Сайты и&nbsp;боты для&nbsp;событий и&nbsp;мест <em>для&nbsp;практик и&nbsp;отдыха</em></h1>
         <p class="lead">Помогаем мастерам, студиям, площадкам и организаторам принимать заявки и оплату без ручной переписки.</p>
         <div class="hero__act">
           <a class="btn btn--primary" href="brief" data-brief>Обсудить задачу</a>
@@ -86,43 +102,43 @@
       </div>
 
       <nav class="doors" aria-labelledby="doors-title">
-        <p class="eyebrow" id="doors-title">Что мешает и что сделаем</p>
+        <p class="eyebrow" id="doors-title">Четыре фазы – что мешает и что сделаем</p>
         <ol class="doors__list">
           <li>
             <a class="door" href="#masters" data-door="masters">
-              <span class="door__num">01</span>
-              <span class="door__head"><span class="door__name">Мастерам</span><span class="leader" aria-hidden="true"></span><span class="door__price">от 10 000 ₽</span></span>
+              <svg class="phase" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/></svg>
+              <span class="door__head"><span class="door__name">Мастерам</span><span class="leader" aria-hidden="true"></span><span class="door__price">от 10 000 ₽</span></span>
               <span class="door__line door__line--q"><span class="mark mark--q" aria-hidden="true">?</span><span><span class="vh">Сейчас: </span>Запись идёт в личных сообщениях, оплата переводом, рассказать о себе негде</span></span>
-              <span class="door__line door__line--ok"><span class="mark mark--ok" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><span class="vh">Сделаем: </span>Страница о вас с записью – за 2–3 дня</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+              <span class="door__line door__line--ok"><span class="mark mark--ok" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><span class="vh">Сделаем: </span>Страница о вас с записью – за 2–3 дня</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
             </a>
           </li>
           <li>
             <a class="door" href="#studios" data-door="studios">
-              <span class="door__num">02</span>
-              <span class="door__head"><span class="door__name">Студиям</span><span class="leader" aria-hidden="true"></span><span class="door__price">от 18 000 ₽</span></span>
+              <svg class="phase" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path class="lit" d="M12 2.5a9.5 9.5 0 0 1 0 19 6 9.5 0 0 0 0-19z"/></svg>
+              <span class="door__head"><span class="door__name">Студиям</span><span class="leader" aria-hidden="true"></span><span class="door__price">от 18 000 ₽</span></span>
               <span class="door__line door__line--q"><span class="mark mark--q" aria-hidden="true">?</span><span><span class="vh">Сейчас: </span>Клиенты пропадают после пары занятий, события продаются вручную</span></span>
               <span class="door__line door__line--ok"><span class="mark mark--ok" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><span class="vh">Сделаем: </span>Бот возвращает ушедших клиентов и продаёт события без переписки</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
             </a>
           </li>
           <li>
             <a class="door" href="#venues" data-door="venues">
-              <span class="door__num">03</span>
-              <span class="door__head"><span class="door__name">Площадкам</span><span class="leader" aria-hidden="true"></span><span class="door__price">от 10 000 ₽</span></span>
+              <svg class="phase" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path class="lit" d="M12 2.5a9.5 9.5 0 0 1 0 19z"/></svg>
+              <span class="door__head"><span class="door__name">Площадкам</span><span class="leader" aria-hidden="true"></span><span class="door__price">от 10 000 ₽</span></span>
               <span class="door__line door__line--q"><span class="mark mark--q" aria-hidden="true">?</span><span><span class="vh">Сейчас: </span>Гости записаны в блокноте, будни и межсезонье пустуют</span></span>
               <span class="door__line door__line--ok"><span class="mark mark--ok" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><span class="vh">Сделаем: </span>Учёт гостей в одном месте и рассылки, которые зовут их снова</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
             </a>
           </li>
           <li>
             <a class="door" href="#events" data-door="events">
-              <span class="door__num">04</span>
-              <span class="door__head"><span class="door__name">Событиям</span><span class="leader" aria-hidden="true"></span><span class="door__price">от 30 000 ₽</span></span>
-              <span class="door__line door__line--q"><span class="mark mark--q" aria-hidden="true">?</span><span><span class="vh">Сейчас: </span>Организатору: регистрация в формах, вход по спискам, неясно, откуда пришли участники</span></span>
-              <span class="door__line door__line--ok"><span class="mark mark--ok" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><span class="vh">Сделаем: </span>Регистрация, оплата и QR-вход в одной системе, источник каждого участника виден</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+              <svg class="phase" viewBox="0 0 24 24" aria-hidden="true"><circle class="lit" cx="12" cy="12" r="9.5"/></svg>
+              <span class="door__head"><span class="door__name">Событиям</span><span class="leader" aria-hidden="true"></span><span class="door__price">от 30 000 ₽</span></span>
+              <span class="door__line door__line--q"><span class="mark mark--q" aria-hidden="true">?</span><span><span class="vh">Сейчас: </span>Регистрация в формах, вход по спискам, неясно, откуда пришли участники</span></span>
+              <span class="door__line door__line--ok"><span class="mark mark--ok" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><span class="vh">Сделаем: </span>Регистрация, оплата и QR-вход в одной системе</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
             </a>
           </li>
           <li>
             <a class="door door--other" href="brief" data-brief>
-              <span class="door__num">05</span>
+              <svg class="phase phase--star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l1.8 8.2L22 12l-8.2 1.8L12 22l-1.8-8.2L2 12l8.2-1.8z"/></svg>
               <span class="door__other-q">Есть другая проблема или задача?</span>
               <span class="door__other-cta">Давайте обсудим<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
             </a>
@@ -132,7 +148,381 @@
     </div>
   </section>
 
-  <!-- 3–11 – после утверждения первого экрана (TEXTS.md) -->
+  <!-- 3. Мастера · тип B -->
+  <section class="sec door-sec" id="masters" data-door-section="masters" data-type="B" aria-labelledby="masters-title">
+    <div class="container door-sec__grid">
+      <div class="door-sec__side">
+        <div class="sec-head">
+          <p class="sec-label"><svg class="phase" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/></svg>01 · Мастерам</p>
+          <h2 id="masters-title">Страница с записью за&nbsp;несколько дней</h2>
+          <p class="sec-for">Для практиков, преподавателей, ведущих телесных и звуковых практик.</p>
+        </div>
+        <div class="pains">
+          <h3 class="mini">Что знакомо</h3>
+          <ul class="pain-list">
+            <li><span class="mark mark--q" aria-hidden="true">?</span>Запись идёт в личных сообщениях, и каждую приходится подтверждать вручную.</li>
+            <li><span class="mark mark--q" aria-hidden="true">?</span>Оплату присылают переводом, потом её сверяют по выписке.</li>
+            <li><span class="mark mark--q" aria-hidden="true">?</span>Новому человеку негде прочитать о вас до первой встречи.</li>
+          </ul>
+        </div>
+        <div class="door-sec__act">
+          <a class="btn btn--primary" href="brief" data-brief data-door="masters">Обсудить задачу</a>
+          <p class="cross">Ведёте практики в студии или на площадке? Покажите владельцу блок для <a href="#studios">студий</a>, <a href="#venues">площадок</a> или <a href="#events">организаторов</a>.</p>
+        </div>
+      </div>
+      <div class="door-sec__main">
+        <h3 class="mini">Что сделаем</h3>
+        <ul class="prices">
+          <li class="price">
+            <div class="price__head"><h4 class="price__name">Быстрая страница мастера</h4><span class="leader" aria-hidden="true"></span><span class="price__sum">от 18 000 ₽</span></div>
+            <p class="price__desc">Готовая вёрстка на выбор, ваши тексты и запись.</p>
+            <p class="price__term">Срок 2–3 дня</p>
+          </li>
+          <li class="price">
+            <div class="price__head"><h4 class="price__name">Индивидуальная страница</h4><span class="leader" aria-hidden="true"></span><span class="price__sum">от 25 000 ₽</span></div>
+            <p class="price__desc">Свой дизайн, помогаем с текстами.</p>
+            <p class="price__term">Срок около недели</p>
+          </li>
+          <li class="price">
+            <div class="price__head"><h4 class="price__name">Квиз</h4><span class="leader" aria-hidden="true"></span><span class="price__sum">от 10 000 ₽</span></div>
+            <p class="price__desc">Несколько вопросов подводят человека к нужной практике и к записи. В боте или страницей.</p>
+            <p class="price__term">Срок 2–3 дня</p>
+          </li>
+          <li class="price">
+            <div class="price__head"><h4 class="price__name">Бот-воронка</h4><span class="leader" aria-hidden="true"></span><span class="price__sum">от 25 000 ₽</span></div>
+            <p class="price__desc">Бот ведёт человека от подписки до записи: анкета, база контактов, рассылки. Telegram и VK.</p>
+            <p class="price__term">Срок 5–7 дней</p>
+          </li>
+        </ul>
+        <div class="examples examples--two" data-pending="P-07">
+          <figure class="quote">
+            <blockquote>Хочу поблагодарить Ксению за тщательную проработку стиля, деталей, терпение к моему темпу и пожеланиям. Она учла все мои чаяния по дизайну и смыслу – и при этом, как профессионал, следила, чтобы сайт был современным и актуальным. Искренне рекомендую.</blockquote>
+            <figcaption><b>Полина Дудникова</b> психолог <a href="https://polina-dudnikova.ru" target="_blank" rel="noopener">Её сайт</a></figcaption>
+          </figure>
+          <figure class="quote">
+            <blockquote>Сайт получился даже лучше, чем я могла себе представить! Очень красивый визуал, учтены все пожелания. С тобой легко работать – даже когда мне самой было сложно сформулировать запрос, ты всё словила на лету. Получаю комплименты от коллег про новый лендинг.</blockquote>
+            <figcaption><b>Анастасия Анохина</b> тренер творческих состояний</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Студии · тип B, другой фон -->
+  <section class="sec sec--alt door-sec" id="studios" data-door-section="studios" data-type="B" aria-labelledby="studios-title">
+    <div class="container door-sec__grid">
+      <div class="door-sec__side">
+        <div class="sec-head">
+          <p class="sec-label"><svg class="phase" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path class="lit" d="M12 2.5a9.5 9.5 0 0 1 0 19 6 9.5 0 0 0 0-19z"/></svg>02 · Студиям</p>
+          <h2 id="studios-title">Клиенты возвращаются, события продаются без&nbsp;переписки</h2>
+          <p class="sec-for">Для йога-студий и студий саундхилинга.</p>
+        </div>
+        <div class="pains">
+          <h3 class="mini">Что знакомо</h3>
+          <ul class="pain-list">
+            <li><span class="mark mark--q" aria-hidden="true">?</span>Человек приходит на пару занятий и пропадает, вспомнить о нём некому.</li>
+            <li><span class="mark mark--q" aria-hidden="true">?</span>Ретрит или концерт продаются через личные сообщения, места считают в заметках.</li>
+          </ul>
+        </div>
+        <p class="note"><b>Сразу о границах.</b> Расписание и абонементы мы не продаём, для них есть готовые сервисы. Наша часть – возвращать тех, кто перестал ходить, и продавать события студии.</p>
+        <div class="door-sec__act">
+          <a class="btn btn--primary" href="brief" data-brief data-door="studios">Обсудить задачу</a>
+        </div>
+      </div>
+      <div class="door-sec__main">
+        <h3 class="mini">Что сделаем</h3>
+        <ul class="prices">
+          <li class="price">
+            <div class="price__head"><h4 class="price__name">Таплинк</h4><span class="leader" aria-hidden="true"></span><span class="price__sum">от 18 000 ₽</span></div>
+            <p class="price__desc">2–3 экрана с дизайном и своим доменом.</p>
+            <p class="price__term">Срок 2–3 дня</p>
+          </li>
+          <li class="price">
+            <div class="price__head"><h4 class="price__name">Бот возврата клиентов</h4><span class="leader" aria-hidden="true"></span><span class="price__sum">от 25 000 ₽</span></div>
+            <p class="price__desc">База контактов и рассылки тем, кто давно не приходил.</p>
+            <p class="price__term">Срок 5–7 дней</p>
+          </li>
+          <li class="price">
+            <div class="price__head"><h4 class="price__name">Бот записи и оплаты на события</h4><span class="leader" aria-hidden="true"></span><span class="price__sum">от 45 000 ₽</span></div>
+            <p class="price__desc">Каталог событий, оплата, напоминания, отмены.</p>
+            <p class="price__term">Срок 7–10 дней</p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Площадки · тип B -->
+  <section class="sec door-sec" id="venues" data-door-section="venues" data-type="B" aria-labelledby="venues-title">
+    <div class="container door-sec__grid">
+      <div class="door-sec__side">
+        <div class="sec-head">
+          <p class="sec-label"><svg class="phase" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path class="lit" d="M12 2.5a9.5 9.5 0 0 1 0 19z"/></svg>03 · Площадкам</p>
+          <h2 id="venues-title">Гости возвращаются, будни перестают пустовать</h2>
+          <p class="sec-for">Для глэмпингов, ретрит-центров и бань.</p>
+        </div>
+        <div class="pains">
+          <h3 class="mini">Что знакомо</h3>
+          <ul class="pain-list">
+            <li><span class="mark mark--q" aria-hidden="true">?</span>Гости записаны в блокноте и в переписке.</li>
+            <li><span class="mark mark--q" aria-hidden="true">?</span>Будни и межсезонье пустуют.</li>
+            <li><span class="mark mark--q" aria-hidden="true">?</span>Неизвестно, кто приезжает второй раз.</li>
+          </ul>
+        </div>
+        <div class="perk">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l1.8 8.2L22 12l-8.2 1.8L12 22l-1.8-8.2L2 12l8.2-1.8z"/></svg>
+          <p><b>Первый заказ от площадки берём пилотом.</b> Специальная цена и 30 дней работы, взамен – право опубликовать кейс с цифрами.</p>
+        </div>
+        <div class="door-sec__act">
+          <a class="btn btn--primary" href="brief" data-brief data-door="venues">Обсудить задачу</a>
+        </div>
+      </div>
+      <div class="door-sec__main">
+        <h3 class="mini">Что сделаем</h3>
+        <ul class="prices">
+          <li class="price">
+            <div class="price__head"><h4 class="price__name">Разбор процессов</h4><span class="leader" aria-hidden="true"></span><span class="price__sum">от 10 000 ₽</span></div>
+            <p class="price__desc">Вы отвечаете на анкету, мы присылаем письменно карту процессов, 3–5 точек роста и смету первого шага. Стоимость засчитывается в заказ.</p>
+            <p class="price__term">Срок 3–5 дней</p>
+          </li>
+          <li class="price">
+            <div class="price__head"><h4 class="price__name">Лендинг с заявкой</h4><span class="leader" aria-hidden="true"></span><span class="price__sum">от 30 000 ₽</span></div>
+            <p class="price__desc">Тексты и путь гостя от первого экрана до брони.</p>
+            <p class="price__term">Срок 5–7 дней</p>
+          </li>
+          <li class="price">
+            <div class="price__head"><h4 class="price__name">Бот и база гостей</h4><span class="leader" aria-hidden="true"></span><span class="price__sum">от 25 000 ₽</span></div>
+            <p class="price__desc">Сбор контактов и рассылки.</p>
+            <p class="price__term">Срок 5–7 дней</p>
+          </li>
+          <li class="price">
+            <div class="price__head"><h4 class="price__name">Мини-CRM</h4><span class="leader" aria-hidden="true"></span><span class="price__sum">от 60 000 ₽</span></div>
+            <p class="price__desc">Заявки и брони в одном месте, карточка гостя с историей, напоминания, возврат гостей, загрузка и источники в цифрах. Начинаем с первой точки – брони и загрузки, дальше поэтапно. Если модуль бронирования уже стоит, работает поверх него.</p>
+            <p class="price__term">Срок 2–3 недели на первую точку</p>
+          </li>
+          <li class="price">
+            <div class="price__head"><h4 class="price__name">Письма организаторам групп</h4><span class="leader" aria-hidden="true"></span><span class="price__sum">от 35 000 ₽</span></div>
+            <p class="price__desc">База, тексты, отправка 50–100 писем, отчёт по ответам.</p>
+            <p class="price__term">Срок по смете</p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. События · тип B, другой фон -->
+  <section class="sec sec--alt door-sec" id="events" data-door-section="events" data-type="B" aria-labelledby="events-title">
+    <div class="container door-sec__grid">
+      <div class="door-sec__side">
+        <div class="sec-head">
+          <p class="sec-label"><svg class="phase" viewBox="0 0 24 24" aria-hidden="true"><circle class="lit" cx="12" cy="12" r="9.5"/></svg>04 · Организаторам событий</p>
+          <h2 id="events-title">Регистрация, оплата и вход в&nbsp;одной системе</h2>
+          <p class="sec-for">Для фестивалей, организаторов событий и ретритов в Москве и регионах.</p>
+        </div>
+        <div class="pains">
+          <h3 class="mini">Что знакомо</h3>
+          <ul class="pain-list">
+            <li><span class="mark mark--q" aria-hidden="true">?</span>Регистрация собирается в формах, на входе сверяют списки.</li>
+            <li><span class="mark mark--q" aria-hidden="true">?</span>Неясно, откуда пришли участники и какой канал сработал.</li>
+          </ul>
+        </div>
+        <div class="season">
+          <p><b>Летние фестивали планируют сезон сейчас.</b> Систему собираем до старта продажи билетов, чтобы первые продажи уже шли через неё.</p>
+          <p>После события у вас остаётся база участников, с ней проще запускать следующее.</p>
+        </div>
+        <div class="door-sec__act">
+          <a class="btn btn--primary" href="brief" data-brief data-door="events">Обсудить событие</a>
+        </div>
+      </div>
+      <div class="door-sec__main">
+        <h3 class="mini">Что сделаем</h3>
+        <ul class="prices">
+          <li class="price">
+            <div class="price__head"><h4 class="price__name">Лендинг события</h4><span class="leader" aria-hidden="true"></span><span class="price__sum">от 30 000 ₽</span></div>
+            <p class="price__desc">Тексты и путь участника до регистрации.</p>
+            <p class="price__term">Срок 5–7 дней</p>
+          </li>
+          <li class="price">
+            <div class="price__head"><h4 class="price__name">Бот регистрации и оплаты</h4><span class="leader" aria-hidden="true"></span><span class="price__sum">от 45 000 ₽</span></div>
+            <p class="price__desc">Регистрация и оплата прямо в мессенджере, напоминания.</p>
+            <p class="price__term">Срок 7–10 дней</p>
+          </li>
+          <li class="price">
+            <div class="price__head"><h4 class="price__name">Система для фестиваля</h4><span class="leader" aria-hidden="true"></span><span class="price__sum">от 80 000 ₽</span></div>
+            <p class="price__desc">Билеты, QR-вход, оплата, аналитика. У мастеров и партнёров свои ссылки, видно, кто сколько людей привёл.</p>
+            <p class="price__term">Срок по смете</p>
+          </li>
+        </ul>
+
+        <article class="case" aria-labelledby="case-title">
+          <div>
+            <h4 class="case__title" id="case-title">Анахата Йога Фест, июнь 2026</h4>
+            <p class="case__sub">Telegram и VK с одной базой участников.</p>
+          </div>
+          <div class="facts">
+            <p class="fact"><b>217</b><span>человек в воронке</span></p>
+            <p class="fact"><b>78+</b><span>проданных билетов</span></p>
+            <p class="fact"><b>4</b><span>волны цен, от 8 500 до 13 000 ₽</span></p>
+            <p class="fact"><b>QR</b><span>вход через сканер на телефонах волонтёров</span></p>
+          </div>
+          <a class="case__more" href="https://xenaja.github.io/events/" target="_blank" rel="noopener">Подробный кейс<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        <figure class="quote">
+          <blockquote>В работе с Ксенией можно отметить профессионализм в IT – в частности, настройку платёжных систем с привязкой к продающему боту. В целом всё было замечательно: порадовал и процесс, и результат, остались одни положительные впечатления. Рад буду продолжить сотрудничество. Рекомендую.</blockquote>
+          <figcaption><b>Денис</b> организатор конференции</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- строка под всеми дверями -->
+  <aside class="extras" aria-label="Дополнительно к любому заказу">
+    <div class="container extras__in">
+      <p><svg class="phase phase--star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l1.8 8.2L22 12l-8.2 1.8L12 22l-1.8-8.2L2 12l8.2-1.8z"/></svg><span><b>Дубль бота в MAX</b> можно добавить к любому боту: +30–40% к цене и 2–3 дня к сроку.</span></p>
+      <p><svg class="phase phase--star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l1.8 8.2L22 12l-8.2 1.8L12 22l-1.8-8.2L2 12l8.2-1.8z"/></svg><span><b>Сопровождение после сдачи</b> – от 3 000 ₽ в месяц, для мини-CRM от 5 000 ₽.</span></p>
+    </div>
+  </aside>
+
+  <!-- 7. Контент · тип B -->
+  <section class="sec" id="content" data-type="B" aria-labelledby="content-title">
+    <div class="container content__grid">
+      <div class="sec-head">
+        <p class="sec-label"><svg class="phase phase--star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l1.8 8.2L22 12l-8.2 1.8L12 22l-1.8-8.2L2 12l8.2-1.8z"/></svg>Для всех</p>
+        <h2 id="content-title">Контент без отдельного контентщика</h2>
+      </div>
+      <div class="tiles">
+        <article class="tile">
+          <h3>Контент-система</h3>
+          <p>Настраиваем ИИ-ассистента под ваш голос, рубрики и шаблоны, учим им пользоваться. Дальше контент вы делаете сами.</p>
+          <p class="tile__meta"><span>Разово, сопровождение по желанию</span><b>от 45 000 ₽, срок в смете</b></p>
+        </article>
+        <article class="tile">
+          <h3>Контент-машина</h3>
+          <p>Вы присылаете сырьё: голосовые, записи практик и эфиров. Каждый месяц получаете посты, сторис и сценарии рилс.</p>
+          <p class="tile__meta"><span>Подписка</span><b>Набираем первую группу, цену назовём при записи</b></p>
+        </article>
+      </div>
+      <p class="content__note">Аккаунты мы не ведём и съёмкой не занимаемся, публикуете вы сами.</p>
+    </div>
+  </section>
+
+  <!-- 8. Как работаем · тип C, светлый -->
+  <section class="sec process" id="process" data-type="C" aria-labelledby="process-title">
+    <div class="container">
+      <div class="sec-head">
+        <p class="sec-label">Как работаем</p>
+        <h2 id="process-title">Всё письменно, созвон – только если без него никак</h2>
+      </div>
+      <ol class="steps">
+        <li class="step">
+          <svg class="phase" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/></svg>
+          <h3><small>01</small>Анкета</h3>
+          <p>Шесть вопросов в Telegram, VK или на сайте.</p>
+        </li>
+        <li class="step">
+          <svg class="phase" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path class="lit" d="M12 2.5a9.5 9.5 0 0 1 0 19 6 9.5 0 0 0 0-19z"/></svg>
+          <h3><small>02</small>Схема и смета</h3>
+          <p>Присылаем письменно в течение рабочего дня.</p>
+        </li>
+        <li class="step">
+          <svg class="phase" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path class="lit" d="M12 2.5a9.5 9.5 0 0 1 0 19z"/></svg>
+          <h3><small>03</small>Предоплата 40–50%</h3>
+          <p>Крупные заказы идут по этапам, следующий начинается после оплаты предыдущего.</p>
+        </li>
+        <li class="step">
+          <svg class="phase" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path class="lit" d="M12 2.5a9.5 9.5 0 0 1 0 19 4 9.5 0 0 1 0-19z"/></svg>
+          <h3><small>04</small>Первый экран</h3>
+          <p>Сначала утверждаете его, потом собираем остальное.</p>
+        </li>
+        <li class="step">
+          <svg class="phase" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path class="lit" d="M12 2.5a9.5 9.5 0 0 1 0 19 8 9.5 0 0 1 0-19z"/></svg>
+          <h3><small>05</small>Правки</h3>
+          <p>До трёх кругов. Круг – один письменный список правок целиком, на ответ у вас 3 рабочих дня. Четвёртый круг оплачивается отдельно.</p>
+        </li>
+        <li class="step step--full">
+          <svg class="phase" viewBox="0 0 24 24" aria-hidden="true"><circle class="lit" cx="12" cy="12" r="9.5"/></svg>
+          <h3><small>06</small>Сдача</h3>
+          <p>Передаём готовую работу с инструкцией.</p>
+        </li>
+      </ol>
+      <p class="process__note">Созвон один, до 20 минут.</p>
+    </div>
+  </section>
+
+  <!-- 9. Кто делает · тип A, одна колонка (фото – P-05) -->
+  <section class="sec" id="about" data-type="A" aria-labelledby="about-title">
+    <div class="container"><div class="about__in" data-pending="P-05">
+      <div class="sec-head">
+        <p class="sec-label"><svg class="phase" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path class="lit" d="M12 2.5a9.5 9.5 0 0 1 0 19 8 9.5 0 0 1 0-19z"/></svg>Кто делает</p>
+        <h2 id="about-title">Ксения и студия Xenaja</h2>
+      </div>
+      <p>Ксения сама продумывает путь клиента, пишет тексты и собирает сайты и ботов, поэтому задачу не приходится пересказывать нескольким подрядчикам.</p>
+      <p data-pending="P-06">Давно работает в фестивальной и велнес-среде и знает, как устроены запись на практику, ретрит и фестивальный вход.</p>
+    </div></div>
+  </section>
+
+  <!-- 10. Вопросы · тип B -->
+  <section class="sec sec--alt" id="faq" data-type="B" aria-labelledby="faq-title">
+    <div class="container faq__grid">
+      <div class="sec-head">
+        <p class="sec-label">Вопросы</p>
+        <h2 id="faq-title">Что обычно спрашивают</h2>
+      </div>
+      <div class="faq__list">
+        <details class="faq__item">
+          <summary>В каких мессенджерах работают боты?<svg class="phase" viewBox="0 0 24 24" aria-hidden="true"><circle class="lit" cx="12" cy="12" r="9.5"/></svg></summary>
+          <p>В Telegram и VK. Дубль в MAX собираем по запросу: +30–40% к цене и 2–3 дня к сроку.</p>
+        </details>
+        <details class="faq__item">
+          <summary>Что нужно от меня?<svg class="phase" viewBox="0 0 24 24" aria-hidden="true"><circle class="lit" cx="12" cy="12" r="9.5"/></svg></summary>
+          <p>Ответы на анкету, тексты и фото, если они есть, и доступ к домену или сообществу. Если текстов нет, для индивидуальной страницы поможем с ними в рамках заказа.</p>
+        </details>
+        <details class="faq__item">
+          <summary>Сколько ждать результат?<svg class="phase" viewBox="0 0 24 24" aria-hidden="true"><circle class="lit" cx="12" cy="12" r="9.5"/></svg></summary>
+          <p>Сроки стоят рядом с ценами в блоке для вас и считаются с момента предоплаты и получения материалов. Для больших систем срок называем в смете.</p>
+        </details>
+        <details class="faq__item">
+          <summary>А если результат не понравится?<svg class="phase" viewBox="0 0 24 24" aria-hidden="true"><circle class="lit" cx="12" cy="12" r="9.5"/></svg></summary>
+          <p>В цену входят три круга правок. Первый экран вы утверждаете до сборки остального, поэтому крупных переделок в конце обычно не бывает.</p>
+        </details>
+        <details class="faq__item">
+          <summary>Что будет после сдачи?<svg class="phase" viewBox="0 0 24 24" aria-hidden="true"><circle class="lit" cx="12" cy="12" r="9.5"/></svg></summary>
+          <p>Вы получаете инструкцию и работаете сами. Если нужна поддержка, есть сопровождение: правки, мониторинг и мелкие доработки за 3 000–5 000 ₽ в месяц, для мини-CRM 5 000–10 000 ₽.</p>
+        </details>
+        <details class="faq__item">
+          <summary>Как оплатить?<svg class="phase" viewBox="0 0 24 24" aria-hidden="true"><circle class="lit" cx="12" cy="12" r="9.5"/></svg></summary>
+          <p>Предоплата 40–50%, остаток при сдаче, крупные заказы по этапам. Работаем как самозанятая, чек выдаём на каждую оплату. Принимаем оплату от частных лиц, организаций и ИП.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11. Финальный призыв · тип A -->
+  <section class="final" id="start" aria-labelledby="final-title">
+    <div class="sky" aria-hidden="true"></div>
+    <div class="moon" aria-hidden="true"></div>
+    <div class="container final__in">
+      <h2 id="final-title">Расскажите о задаче, пришлём схему и смету</h2>
+      <p>Шесть вопросов в удобном канале. Ответ – в течение рабочего дня.</p>
+      <div class="channels">
+        <a class="channel" href="brief" data-channel="tg" data-pending="P-01">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4 3 11l6 2.5M21 4l-3.5 16-8.5-6.5M21 4 9 13.5V19l3-3.2"/></svg>
+          <span><span class="channel__name">Telegram</span><span class="channel__sub">Бот задаст вопросы по очереди</span></span>
+          <svg class="channel__arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="channel" href="brief" data-channel="vk" data-pending="P-02">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>
+          <span><span class="channel__name">ВКонтакте</span><span class="channel__sub">Тот же бот в сообщениях сообщества</span></span>
+          <svg class="channel__arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="channel" href="brief" data-channel="web">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h4"/></svg>
+          <span><span class="channel__name">Анкета на сайте</span><span class="channel__sub">Если мессенджеры не подходят</span></span>
+          <svg class="channel__arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
 
 </main>
 

@@ -1,70 +1,76 @@
-/* Сброс, типографика, кнопки, фокус, dev-маркировка. Mobile-first, только min-width. */
+/* Сброс, типографика, кнопки, фазы луны, фокус, dev-маркировка. Mobile-first, только min-width. */
 *, *::before, *::after { box-sizing: border-box; }
 html {
   -webkit-text-size-adjust: 100%;
   scroll-padding-top: calc(var(--header-h) + 16px);
+  background: var(--night);
 }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
 }
 body {
   margin: 0;
-  background: var(--paper);
-  color: var(--ink);
+  background: var(--night);
+  color: var(--moon);
   font: 400 var(--fs-body)/1.6 var(--font-body);
   overflow-x: clip;
 }
 body[data-menu-open] { overflow: hidden; }
 img, svg { display: block; max-width: 100%; }
-h1, h2, h3 { margin: 0; font-family: var(--font-head); font-weight: 500; text-wrap: balance; }
-h1 { font-size: var(--fs-display); line-height: 1.06; letter-spacing: -.022em; }
-h2 { font-size: var(--fs-h2); line-height: 1.15; letter-spacing: -.015em; }
-h3 { font-size: var(--fs-h3); line-height: 1.25; }
+h1, h2, h3, h4 { margin: 0; font-family: var(--font-head); font-weight: 400; letter-spacing: var(--hls); text-wrap: balance; }
+h1 { font-size: var(--fs-display); line-height: 1.08; }
+h2 { font-size: var(--fs-h2); line-height: 1.12; }
+h3 { font-size: var(--fs-h3); line-height: 1.2; }
 p { margin: 0; text-wrap: pretty; }
 a { color: inherit; }
 ol, ul { margin: 0; padding: 0; list-style: none; }
-section[id] { scroll-margin-top: calc(var(--header-h) + 16px); }
+section[id] { scroll-margin-top: var(--header-h); }
 
 .container { width: var(--container); margin-inline: auto; }
 
 .eyebrow {
   margin: 0;
-  font: 600 var(--fs-label)/1.3 var(--font-body);
+  font: 500 var(--fs-label)/1.3 var(--font-body);
   text-transform: uppercase;
-  letter-spacing: .16em;
-  color: var(--ink-2);
+  letter-spacing: .2em;
+  color: var(--gold);
 }
-.lead { font-size: var(--fs-lead); line-height: 1.5; color: var(--ink-2); max-width: 46ch; }
+.lead { font-size: var(--fs-lead); line-height: 1.5; max-width: 34ch; }
 .num { font-variant-numeric: tabular-nums; }
 
 /* ── кнопки ── */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-  min-height: 48px; padding: 0 24px; width: 100%;
+  min-height: 52px; padding: 0 28px; width: 100%;
   border-radius: var(--radius); border: 1px solid transparent;
   font: 600 var(--fs-body)/1.1 var(--font-body);
   text-decoration: none; cursor: pointer;
   touch-action: manipulation; -webkit-tap-highlight-color: transparent;
-  transition: background-color 160ms ease-out, border-color 160ms ease-out, color 160ms ease-out, transform 80ms ease-out;
+  transition: background-color 160ms ease-out, border-color 160ms ease-out, color 160ms ease-out, box-shadow 200ms ease-out, transform 80ms ease-out;
 }
 .btn:active { transform: translateY(1px); }
-.btn--primary { background: var(--brand); color: #fff; }
-.btn--primary:hover { background: var(--brand-press); }
-.btn--ghost { background: transparent; color: var(--brand); border-color: var(--brand); }
-.btn--ghost:hover { background: var(--brand-soft); }
+.btn--primary { background: var(--gold); color: var(--night); }
+.btn--primary:hover { background: var(--gold-hover); box-shadow: 0 0 28px 2px rgba(228, 184, 104, .4); }
+.btn--ghost { background: transparent; color: var(--gold); border-color: rgba(228, 184, 104, .6); }
+.btn--ghost:hover { background: var(--gold-soft); border-color: var(--gold); }
 .btn svg { flex: none; }
 @media (min-width: 640px) {
-  .btn { min-height: 52px; padding: 0 28px; width: auto; }
+  .btn { min-height: 54px; padding: 0 32px; width: auto; }
 }
 
+/* ── фазы луны: одна иконка на всю страницу, заливка – через .lit ── */
+.phase { flex: none; width: 24px; height: 24px; fill: var(--night); stroke: var(--gold); stroke-width: 1.4; }
+.phase .lit { fill: var(--gold); }
+.phase--star { fill: var(--gold); stroke: none; }
+
 :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
-  outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 6px;
+  outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 6px;
 }
 .btn:focus-visible { border-radius: var(--radius); }
 
 .skip {
   position: fixed; left: 16px; top: -100px; z-index: 300;
-  background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 8px;
+  background: var(--gold); color: var(--night); padding: 10px 16px; border-radius: 8px;
   text-decoration: none; transition: top 120ms ease-out;
 }
 .skip:focus-visible { top: 12px; }
@@ -75,13 +81,13 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 16px); }
 
 /* ── dev-маркировка незакрытых данных (PENDING.md). Видна только в dev и по адресу с ?pending ── */
 html[data-env="dev"].show-pending [data-pending] {
-  outline: 2px dashed #D9822B; outline-offset: 3px; position: relative;
+  outline: 2px dashed #FF9F43; outline-offset: 3px; position: relative;
 }
 html[data-env="dev"].show-pending [data-pending]::after {
   content: "ждём: " attr(data-pending);
   position: absolute; top: -12px; right: 6px; z-index: 5;
   padding: 1px 7px; border-radius: 5px;
-  background: #D9822B; color: #fff;
+  background: #FF9F43; color: #11152A;
   font: 600 11px/1.5 var(--font-body); letter-spacing: 0; text-transform: none;
 }
 
@@ -89,4 +95,7 @@ html[data-env="dev"].show-pending [data-pending]::after {
 @media (prefers-reduced-motion: no-preference) {
   html.js .reveal { opacity: 0; transform: translateY(10px); transition: opacity 220ms ease-out, transform 220ms ease-out; }
   html.js .reveal.is-in { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
 }

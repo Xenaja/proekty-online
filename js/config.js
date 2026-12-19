@@ -17,4 +17,11 @@ window.SITE = {
   root.classList.add('js');
   // рамки «ждём: ID» у незакрытых данных – только по адресу с ?pending
   if (/[?&]pending(=|&|$)/.test(location.search)) root.classList.add('show-pending');
+  // сравнение шрифта заголовков: ?h=unb|ora|jost (по умолчанию Forum). Убрать после выбора
+  var h = new URLSearchParams(location.search).get('h');
+  var fonts = { unb: 'Unbounded:wght@400', ora: 'Oranienbaum', jost: 'Jost:wght@400' };
+  if (fonts[h]) {
+    root.dataset.h = h;
+    document.write('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=' + fonts[h] + '&display=swap">');
+  }
 })();

@@ -68,7 +68,7 @@ if (doorSections.length) {
 
 /* ── окно выбора канала ── */
 const sheet = document.getElementById('briefSheet');
-const channelLinks = sheet.querySelectorAll('[data-channel]');
+const channelLinks = document.querySelectorAll('[data-channel]'); // окно и финальный блок
 let sheetDoor = null;
 
 function fillLinks(door) {
@@ -95,7 +95,15 @@ document.querySelectorAll('[data-brief]').forEach((btn) => {
   });
 });
 channelLinks.forEach((a) => {
-  a.addEventListener('click', () => goal('brief_click', { channel: a.dataset.channel, door: sheetDoor || 'any', ref }));
+  a.addEventListener('click', () => {
+    const inSheet = sheet.contains(a);
+    const door = inSheet ? sheetDoor : seenDoor;
+    if (!inSheet) { // финальный блок: дверь – последний блок, который человек видел
+      const links = briefLinks(SITE, door, ref);
+      a.href = links[a.dataset.channel] || links.web;
+    }
+    goal('brief_click', { channel: a.dataset.channel, door: door || 'any', ref });
+  });
 });
 sheet.addEventListener('click', (e) => {
   if (e.target === sheet || e.target.closest('[data-close]')) sheet.close();
