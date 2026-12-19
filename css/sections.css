@@ -89,11 +89,11 @@ body[data-menu-open] .header::before { opacity: 1; background: var(--night); }
   .header__cta { display: inline-flex; min-height: 46px; padding: 0 22px; font-size: 15px; }
 }
 
-/* ── первый экран: ночное небо, луна восходит из-за панели дверей ── */
+/* ── первый экран: ночное небо, крупная луна справа, слева оффер ── */
 .hero {
   position: relative; isolation: isolate; overflow: clip;
   margin-top: calc(-1 * var(--header-h));
-  padding-block: calc(var(--header-h) + clamp(28px, 5vw, 72px)) var(--gap-section);
+  padding-block: calc(var(--header-h) + clamp(28px, 5vw, 72px)) clamp(56px, 8vw, 96px);
   background: radial-gradient(120% 80% at 80% 0%, #1A2040, var(--night) 60%);
 }
 .sky { position: absolute; inset: 0; z-index: -2; opacity: .8; pointer-events: none;
@@ -114,11 +114,11 @@ body[data-menu-open] .header::before { opacity: 1; background: var(--night); }
   box-shadow: 0 0 60px 6px rgba(228, 184, 104, .22), inset -14px -8px 24px rgba(17, 21, 42, .5);
 }
 .hero .moon { top: calc(var(--header-h) + 10px); right: var(--pad-x); width: 64px; }
-.hero__grid { display: grid; gap: 48px; }
 .hero__text { display: grid; gap: 22px; align-content: start; justify-items: start; }
 .hero__text > .eyebrow { padding-right: 96px; }
 .hero__text h1 { max-width: 13em; }
 .hero__text h1 em { display: block; font-style: normal; color: var(--gold); }
+.hero__text .lead { max-width: 40ch; }
 .hero__act { display: grid; gap: 12px; margin-top: 4px; width: 100%; }
 .hero__hint { font-size: var(--fs-small); color: var(--mist); max-width: 34ch; }
 .hero__format {
@@ -132,27 +132,33 @@ body[data-menu-open] .header::before { opacity: 1; background: var(--night); }
 }
 @media (min-width: 640px) {
   .hero__act { width: auto; justify-items: start; }
+  .hero__act { grid-template-columns: auto minmax(0, 30ch); align-items: center; column-gap: 24px; }
 }
 @media (min-width: 1024px) {
-  .hero__grid { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 64px; align-items: start; }
-  .hero .moon { top: calc(var(--header-h) + 110px); right: auto; left: 47%; width: clamp(300px, 26vw, 400px);
-    box-shadow: 0 0 110px 14px rgba(228, 184, 104, .2), inset -40px -20px 70px rgba(17, 21, 42, .55); }
+  /* первый экран целиком в окне: от шапки до нижнего края, контент по центру по вертикали */
+  .hero { min-height: min(100svh, 920px); display: grid; align-items: center;
+    padding-block: calc(var(--header-h) + 40px) 64px; }
+  .hero__text { max-width: 760px; }
+  .hero__text h1 { max-width: 14em; }
+  .hero .moon { top: 50%; right: max(var(--pad-x), calc((100% - 1320px) / 2 - 40px)); left: auto;
+    width: clamp(340px, 34vw, 500px); transform: translateY(-46%);
+    box-shadow: 0 0 140px 20px rgba(228, 184, 104, .18), inset -44px -22px 80px rgba(17, 21, 42, .55); }
   .hero__text > .eyebrow { padding-right: 0; }
+  .hero__format { min-width: 34em; }
+}
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .hero .moon { right: -90px; opacity: .85; }
 }
 
-/* ── двери: фаза луны, строка прайса с отточием ── */
-.doors {
-  display: grid; gap: 4px; padding: 22px 22px 8px; border-radius: var(--radius-box);
-  background: rgba(17, 21, 42, .78); border: 1px solid var(--line);
-  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
-}
-.doors > .eyebrow { color: var(--mist); padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+/* ── двери: фаза луны, проблема и решение. На мобильном список, с 640 – карточки ── */
+.doors { display: grid; gap: 32px; }
+.doors__list { display: grid; }
 .door {
   display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 8px 14px;
-  padding: 16px 10px; margin-inline: -10px; border-radius: 12px;
+  padding: 18px 10px; margin-inline: -10px; border-radius: 12px;
   text-decoration: none;
   touch-action: manipulation; -webkit-tap-highlight-color: transparent;
-  transition: background-color 160ms ease-out;
+  transition: background-color 160ms ease-out, border-color 160ms ease-out;
 }
 .doors__list li + li { border-top: 1px solid var(--line); }
 .door:hover { background: rgba(238, 230, 211, .04); }
@@ -195,8 +201,38 @@ body[data-menu-open] .header::before { opacity: 1; background: var(--night); }
 }
 .door__other-cta svg { transition: transform 180ms ease-out; }
 .door--other:hover .door__other-cta svg { transform: translateX(4px); }
+
+@media (min-width: 640px) {
+  /* карточки: строки выровнены между соседями через subgrid (фаза · название · проблема · решение) */
+  .doors__list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .doors__list li + li { border-top: 0; }
+  .doors__list > li:not(:last-child) { display: grid; grid-row: span 4; grid-template-rows: subgrid; }
+  .door:not(.door--other) {
+    grid-row: 1 / -1; grid-template-rows: subgrid; grid-template-columns: minmax(0, 1fr);
+    gap: 14px; margin: 0; padding: 26px 24px 24px;
+    border: 1px solid var(--line); border-radius: var(--radius-box); background: rgba(17, 21, 42, .55);
+  }
+  .door:not(.door--other):hover { border-color: rgba(228, 184, 104, .45); background: rgba(17, 21, 42, .8); }
+  .door:not(.door--other) .phase { width: 40px; height: 40px; margin: 0; }
+  .door:not(.door--other) > * { grid-column: 1; }
+  .door:not(.door--other) .door__head { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .door:not(.door--other) .leader { display: none; }
+  .door:not(.door--other) .door__name { font-size: calc(30px * var(--hz)); }
+  .door__line--ok { padding-top: 14px; border-top: 1px solid var(--line); }
+  /* «другая задача» – во всю ширину под карточками, строкой */
+  .doors__list > li:last-child { grid-column: 1 / -1; }
+  .door--other {
+    grid-template-columns: 28px minmax(0, 1fr) auto; align-items: center; gap: 16px;
+    margin: 0; padding: 20px 24px; border: 1px dashed rgba(228, 184, 104, .4); border-radius: var(--radius-box);
+  }
+  .door--other .phase { grid-row: auto; margin: 0; }
+  .door--other .door__other-q, .door--other .door__other-cta { grid-column: auto; }
+}
 @media (min-width: 1024px) {
-  .doors { padding: 26px 30px 10px; }
+  .doors__list { gap: 20px; }
+}
+@media (min-width: 1280px) {
+  .doors__list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
 /* ── общее для секций ── */
